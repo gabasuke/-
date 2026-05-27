@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0d0805;
+  --foreground: #fff8ea;
+  --ocean: #08b9e6;
+  --sunset: #ff8a1f;
+  --lantern: #ffcf75;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(8, 185, 230, 0.12), transparent 28rem),
+    radial-gradient(circle at 78% 14%, rgba(255, 138, 31, 0.12), transparent 22rem),
+    linear-gradient(135deg, #0d0805 0%, #1b1009 46%, #050403 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(8, 185, 230, 0.45);
+  color: white;
+}
+
+.wood-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    linear-gradient(90deg, #21120a 0%, #2b180d 48%, #160d08 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.button-glow {
+  box-shadow: 0 14px 34px rgba(255, 138, 31, 0.24);
+}
+
+.ocean-glow {
+  box-shadow: 0 0 30px rgba(8, 185, 230, 0.32);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

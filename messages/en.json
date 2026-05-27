@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Ishigaki Late-Night Izakaya Wagamama Kimama | Open Until 6AM",
+    "description": "Wagamama Kimama is a late-night izakaya in Ishigaki open until 6AM. Enjoy Ishigaki beef, fresh seafood, and Okinawan dishes after sightseeing or as your second stop."
+  },
+  "nav": {
+    "menu": "Menu",
+    "reservation": "Reserve",
+    "instagram": "Today's Picks",
+    "access": "Access",
+    "language": "Language"
+  },
+  "hero": {
+    "badge": "For Ishigaki nightlife, second bars, and groups",
+    "title": "Open until 6AM.\nThe night in Ishigaki doesn’t end here.",
+    "subtitle": "Enjoy Ishigaki beef, fresh seafood, and Okinawan dishes until 6AM in a friendly, easygoing izakaya.",
+    "reserve": "Reserve Now",
+    "instagram": "View Instagram",
+    "quick": ["Good value", "Great food", "Until 6AM", "Easy to enter"],
+    "trust": ["Open until 6AM", "Groups up to 40", "Tourist friendly"],
+    "slideAlts": {
+      "sashimi": "Fresh sashimi served generously on a plate",
+      "beef": "A hearty beef dish inspired by Ishigaki beef",
+      "beer": "Ice-cold beer toast at night"
+    }
+  },
+  "features": {
+    "eyebrow": "WHY WAGAMAMA KIMAMA",
+    "title": "An easy, lively stop for your night in Ishigaki.",
+    "description": "After sightseeing, before heading back to the hotel, or when you want one more drink. We make late-night dining simple and satisfying.",
+    "items": [
+      { "title": "Open Until 6AM", "description": "Perfect for a second or third stop. Enjoy Ishigaki’s nightlife until the end." },
+      { "title": "Island Ingredients & Seafood", "description": "Fresh local seafood and Okinawan dishes at great value." },
+      { "title": "Feel Like a Regular", "description": "A warm, friendly space for both travelers and locals." },
+      { "title": "Groups up to 40 / Smoking / Terrace", "description": "Flexible seating for solo drinks, small groups, and parties." }
+    ]
+  },
+  "menu": {
+    "eyebrow": "POPULAR MENU",
+    "title": "Popular dishes for dinner, drinks, and late-night cravings.",
+    "description": "From Ishigaki beef and seafood to Okinawan comfort food, these are the dishes that make the night memorable.",
+    "items": [
+      { "name": "Ishigaki Wagyu Roast Beef", "label": "Most popular" },
+      { "name": "Beef Soba", "label": "Late-night classic" },
+      { "name": "Jimami Tofu Gratin", "label": "Okinawan twist" },
+      { "name": "Assorted Sashimi", "label": "Fresh local seafood" },
+      { "name": "Ishigaki Beef Menchi Katsu", "label": "Juicy favorite" }
+    ]
+  },
+  "reservation": {
+    "eyebrow": "RESERVATION",
+    "title": "Secure Your Seat",
+    "lead": "Popular hours from 9PM to 11PM can fill up. Booking ahead is the easiest way to enjoy your Ishigaki night without stress.",
+    "cardTitle": "Reserve for Tonight",
+    "cardDescription": "Book by phone, Tabelog, or Hot Pepper. For groups, phone reservations are recommended.",
+    "phone": "Call to Reserve",
+    "tabelog": "Reserve on Tabelog",
+    "hotpepper": "Reserve on Hot Pepper",
+    "instagram": "Instagram",
+    "busy": "Busy time: 9PM–11PM"
+  },
+  "instagram": {
+    "eyebrow": "TODAY'S SPECIAL",
+    "title": "Today's Specials",
+    "description": "We post fresh arrivals and limited menus daily. Check Instagram before you visit to see what is best tonight.",
+    "button": "See Latest Updates",
+    "postSuffix": "available tonight"
+  },
+  "gallery": {
+    "eyebrow": "ATMOSPHERE",
+    "title": "A lively, welcoming space for first-time visitors.",
+    "description": "Counter seats, tables, tatami-style seating, and terrace seats are available for couples, friends, and groups.",
+    "close": "Close image",
+    "items": ["Counter seats", "Table seats", "Tatami seating", "Terrace seats", "Staff"]
+  },
+  "travelGuide": {
+    "eyebrow": "ISHIGAKI TRAVEL NIGHT GUIDE",
+    "title": "Why travelers choose us at night.",
+    "description": "From second-bar plans to late-night dining and local Okinawan food, this is an easy base for your night out in Ishigaki.",
+    "items": [
+      { "title": "2nd Bar Recommendation", "description": "Great for one more drink before returning to your hotel." },
+      { "title": "Late-Night Dining", "description": "Open until 6AM, convenient after late arrivals or tours." },
+      { "title": "Local Okinawan Food Experience", "description": "Try Ishigaki beef, seafood, and island-style dishes in one place." },
+      { "title": "Friendly Atmosphere", "description": "Easy to enter even on your first visit, with a relaxed local vibe." }
+    ]
+  },
+  "access": {
+    "eyebrow": "ACCESS",
+    "address": "Address",
+    "hours": "Hours",
+    "busyTime": "Busy Time",
+    "smoking": "Smoking seats",
+    "group": "Groups up to 40",
+    "terrace": "Terrace seats",
+    "notice": "Reservations are recommended on busy nights, especially weekends and tourist seasons.",
+    "phone": "Call to Reserve"
+  },
+  "reviews": {
+    "eyebrow": "REVIEWS",
+    "title": "Loved by travelers and locals.",
+    "description": "Good late-night food, friendly staff, and a lively atmosphere make a casual visit feel memorable.",
+    "items": [
+      "We walked in during our trip and loved it.",
+      "The staff were incredibly friendly.",
+      "Even late at night, the food was genuinely good."
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently Asked Questions",
+    "description": "Helpful details for travelers before booking or visiting.",
+    "items": [
+      { "question": "Can we visit late at night?", "answer": "Yes. We are open until 6AM." },
+      { "question": "Can you host groups?", "answer": "Yes. We can accommodate groups of up to 40 people." },
+      { "question": "Do you have smoking seats?", "answer": "Yes, smoking seats are available." },
+      { "question": "Is it easy for tourists to enter?", "answer": "Yes. We have a friendly, welcoming atmosphere for first-time visitors." }
+    ]
+  },
+  "footer": {
+    "copy": "A good-value, delicious, late-night Ishigaki experience.",
+    "reservation": "Reserve"
+  }
+}
