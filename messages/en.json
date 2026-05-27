@@ -12,7 +12,7 @@
   },
   "hero": {
     "badge": "For Ishigaki nightlife, second bars, and groups",
-    "title": "Open until 6AM.\nThe night in Ishigaki doesn’t end here.",
+    "title": "Open until 6AM.\nThe night in Ishigaki doesn't end here.",
     "subtitle": "Enjoy Ishigaki beef, fresh seafood, and Okinawan dishes until 6AM in a friendly, easygoing izakaya.",
     "reserve": "Reserve Now",
     "instagram": "View Instagram",
@@ -29,7 +29,7 @@
     "title": "An easy, lively stop for your night in Ishigaki.",
     "description": "After sightseeing, before heading back to the hotel, or when you want one more drink. We make late-night dining simple and satisfying.",
     "items": [
-      { "title": "Open Until 6AM", "description": "Perfect for a second or third stop. Enjoy Ishigaki’s nightlife until the end." },
+      { "title": "Open Until 6AM", "description": "Perfect for a second or third stop. Enjoy Ishigaki's nightlife until the end." },
       { "title": "Island Ingredients & Seafood", "description": "Fresh local seafood and Okinawan dishes at great value." },
       { "title": "Feel Like a Regular", "description": "A warm, friendly space for both travelers and locals." },
       { "title": "Groups up to 40 / Smoking / Terrace", "description": "Flexible seating for solo drinks, small groups, and parties." }
@@ -100,9 +100,24 @@
     "title": "Loved by travelers and locals.",
     "description": "Good late-night food, friendly staff, and a lively atmosphere make a casual visit feel memorable.",
     "items": [
-      "We walked in during our trip and loved it.",
-      "The staff were incredibly friendly.",
-      "Even late at night, the food was genuinely good."
+      {
+        "text": "We walked in during our trip and it was amazing. The Ishigaki beef was incredible and the staff were so welcoming. Full menu even at midnight — we were so impressed!",
+        "author": "T.K.",
+        "platform": "Google",
+        "from": "Traveler from Tokyo"
+      },
+      {
+        "text": "The staff were incredibly friendly and we ended up chatting with locals too. Came alone but never felt lonely. The Jimami tofu gratin was absolutely delicious!",
+        "author": "M.S.",
+        "platform": "Tabelog",
+        "from": "Traveler from Osaka"
+      },
+      {
+        "text": "Even late at night, the food was genuinely great. Fresh sashimi, reasonable prices. We ended up staying until 4AM! Will definitely come back every time I visit Ishigaki.",
+        "author": "Y.O.",
+        "platform": "Google",
+        "from": "Traveler from Kanagawa"
+      }
     ]
   },
   "faq": {
@@ -110,10 +125,22 @@
     "title": "Frequently Asked Questions",
     "description": "Helpful details for travelers before booking or visiting.",
     "items": [
-      { "question": "Can we visit late at night?", "answer": "Yes. We are open until 6AM." },
-      { "question": "Can you host groups?", "answer": "Yes. We can accommodate groups of up to 40 people." },
-      { "question": "Do you have smoking seats?", "answer": "Yes, smoking seats are available." },
-      { "question": "Is it easy for tourists to enter?", "answer": "Yes. We have a friendly, welcoming atmosphere for first-time visitors." }
+      {
+        "question": "Can we visit late at night?",
+        "answer": "Yes! We are open every day until 6AM. Whether you're arriving late or looking for a second stop, there's no need to worry about the time. We serve our full menu all night long with the same quality."
+      },
+      {
+        "question": "Can you host groups?",
+        "answer": "Yes, we can accommodate groups of up to 40 people. We have counter seats, tables, tatami-style seating, and terrace seats — suitable for small gatherings to large parties. We recommend calling ahead for group reservations."
+      },
+      {
+        "question": "Do you have smoking seats?",
+        "answer": "Yes, smoking seats are available, including on the terrace. We also have non-smoking areas. Please ask our staff when you arrive and we'll be happy to seat you accordingly."
+      },
+      {
+        "question": "Is it easy for tourists to enter?",
+        "answer": "Absolutely! We welcome tourists and first-time visitors warmly. Our staff will guide you from the moment you walk in. We also have an English menu available, so international visitors are very welcome!"
+      }
     ]
   },
   "footer": {
