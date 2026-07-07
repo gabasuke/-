@@ -24,6 +24,11 @@ const fadeUp = {
 };
 const containerClass = "mx-auto max-w-7xl px-5 sm:px-8";
 const sectionClass = "py-16 sm:py-24";
+const instagramStats = [
+  { likes: 112, comments: 9 },
+  { likes: 84, comments: 6 },
+  { likes: 103, comments: 11 },
+];
 type TranslationKey = Parameters<ReturnType<typeof useTranslations>>[0];
 type ReviewItem = { text: string; author: string; platform: string; from: string };
 
@@ -47,19 +52,25 @@ function useActiveSection(ids: string[]) {
   return activeId;
 }
 
-function useScrollState() {
-  const [progress, setProgress] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
+// rAFでスロットリングしたスクロール購読。購読側コンポーネント内でのみ再レンダリングを起こす。
+function useThrottledScroll(onScroll: () => void) {
   useEffect(() => {
+    let rafId = 0;
     const handler = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
-      setScrolled(window.scrollY > 500);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        onScroll();
+      });
     };
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    return () => {
+      window.removeEventListener("scroll", handler);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return { progress, scrolled };
 }
 
 /* ─── primitives ─────────────────────────────────────────────────────── */
@@ -168,12 +179,22 @@ function ReservationButton({
 }
 
 /* ─── ScrollProgressBar ─────────────────────────────────────────────── */
-function ScrollProgressBar({ progress }: { progress: number }) {
+function ScrollProgressBar() {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // 毎スクロールで発火するためReact stateを介さずDOMを直接更新する
+  useThrottledScroll(() => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+    if (barRef.current) barRef.current.style.width = `${progress}%`;
+  });
+
   return (
-    <div className="fixed left-0 right-0 top-0 z-[60] h-[2px] bg-white/10">
+    <div className="fixed left-0 right-0 top-0 z-60 h-[2px] bg-white/10">
       <div
-        className="h-full bg-gradient-to-r from-[#08b9e6] to-[#ff8a1f]"
-        style={{ width: `${progress}%`, transition: "width 0.1s linear" }}
+        ref={barRef}
+        className="h-full bg-linear-to-r from-[#08b9e6] to-[#ff8a1f]"
+        style={{ width: "0%", transition: "width 0.1s linear" }}
       />
     </div>
   );
@@ -254,7 +275,14 @@ function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 }
 
 /* ─── ScrollToTopButton ─────────────────────────────────────────────── */
-function ScrollToTopButton({ visible }: { visible: boolean }) {
+function ScrollToTopButton() {
+  const [visible, setVisible] = useState(false);
+
+  useThrottledScroll(() => {
+    // 閾値をまたいだ時のみstateが変わるため、スクロール中の再レンダリングはほぼ発生しない
+    setVisible(window.scrollY > 500);
+  });
+
   return (
     <AnimatePresence>
       {visible && (
@@ -365,7 +393,6 @@ function Hero() {
   useEffect(() => {
     startTimer();
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const goToSlide = (index: number) => {
@@ -556,7 +583,11 @@ function MenuSection() {
                     alt={name}
                     fill
                     loading="lazy"
-                    sizes="(min-width: 1280px) 40vw, (min-width: 768px) 50vw, 100vw"
+                    sizes={
+                      index === 0
+                        ? "(min-width: 1280px) 480px, 100vw"
+                        : "(min-width: 1280px) 240px, (min-width: 768px) 50vw, 100vw"
+                    }
                     className="object-cover transition duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black via-black/42 to-transparent" />
@@ -650,7 +681,7 @@ function InstagramSection() {
         <FadeIn delay={0.1}>
           <div className="rounded-[1.6rem] border border-white/12 bg-[#1d1009]/80 p-4 shadow-xl shadow-black/25">
             <div className="mb-3 flex items-center gap-2 px-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a1f] to-[#08b9e6] text-xs font-black text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-[#ff8a1f] to-[#08b9e6] text-xs font-black text-white">
                 IG
               </div>
               <div>
@@ -659,8 +690,9 @@ function InstagramSection() {
               </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              {menuItems.slice(0, 3).map((item) => {
+              {menuItems.slice(0, 3).map((item, index) => {
                 const name = t(item.nameKey as TranslationKey);
+                const stats = instagramStats[index];
                 return (
                   <article
                     key={item.nameKey}
@@ -672,14 +704,14 @@ function InstagramSection() {
                         alt={`${name} Instagram`}
                         fill
                         loading="lazy"
-                        sizes="(min-width: 1024px) 22vw, 33vw"
+                        sizes="(min-width: 1024px) 220px, (min-width: 640px) 33vw, 100vw"
                         className="object-cover transition duration-500 hover:scale-105"
                       />
                     </div>
                     <div className="p-3">
                       <div className="flex items-center gap-3 text-[#f7e7c8]/60">
-                        <span className="text-xs">♡ {Math.floor(Math.random() * 80 + 40)}</span>
-                        <span className="text-xs">💬 {Math.floor(Math.random() * 10 + 3)}</span>
+                        <span className="text-xs">♡ {stats.likes}</span>
+                        <span className="text-xs">💬 {stats.comments}</span>
                       </div>
                       <p className="mt-1.5 text-xs font-bold leading-5 text-white/80">
                         {name} {t("instagram.postSuffix")} ✨
@@ -729,7 +761,11 @@ function GallerySection() {
                     alt={label}
                     fill
                     loading="lazy"
-                    sizes="(min-width: 1024px) 32vw, 100vw"
+                    sizes={
+                      index === 0
+                        ? "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
+                        : "(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
+                    }
                     className="object-cover transition duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/78 to-transparent" />
@@ -899,7 +935,7 @@ function Reviews() {
 
                 {/* Author */}
                 <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#08b9e6]/40 to-[#ff8a1f]/40 text-sm font-black text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#08b9e6]/40 to-[#ff8a1f]/40 text-sm font-black text-white">
                     {review.author.charAt(0)}
                   </div>
                   <div>
@@ -1077,11 +1113,9 @@ function Footer() {
 
 /* ─── LandingPageContent ─────────────────────────────────────────────── */
 function LandingPageContent() {
-  const { progress, scrolled } = useScrollState();
-
   return (
     <>
-      <ScrollProgressBar progress={progress} />
+      <ScrollProgressBar />
       <SiteHeader />
       <main>
         <Hero />
@@ -1096,7 +1130,7 @@ function LandingPageContent() {
         <FaqSection />
         <Footer />
         <FloatingCTA />
-        <ScrollToTopButton visible={scrolled} />
+        <ScrollToTopButton />
       </main>
     </>
   );

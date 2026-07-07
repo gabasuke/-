@@ -7,7 +7,35 @@ const notoSansJp = Noto_Sans_JP({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
+
+// Restaurant は LocalBusiness のサブタイプのため、これ1つで両方の役割を兼ねます。
+const restaurantJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": `${siteInfo.siteUrl}/#restaurant`,
+  name: siteInfo.name,
+  description: siteInfo.description,
+  image: siteInfo.ogImage,
+  url: `${siteInfo.siteUrl}/`,
+  servesCuisine: siteInfo.servesCuisine,
+  priceRange: siteInfo.priceRange,
+  acceptsReservations: true,
+  address: {
+    "@type": "PostalAddress",
+    ...siteInfo.addressParts,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: siteInfo.openingHours.opens,
+      closes: siteInfo.openingHours.closes,
+    },
+  ],
+  telephone: siteInfo.phone,
+};
 
 export const metadata: Metadata = {
   title: siteInfo.title,
@@ -21,13 +49,11 @@ export const metadata: Metadata = {
     "Ishigaki izakaya",
     "Ishigaki late night food",
   ],
-  metadataBase: new URL("https://wagamama-kimama.example.com"),
+  metadataBase: new URL(siteInfo.siteUrl),
+  // 単一URL構成（言語切替はクライアントサイド）のため hreflang は出力しない。
+  // 将来 /en などのロケール別ルートを追加した場合に languages を設定する。
   alternates: {
     canonical: "/",
-    languages: {
-      ja: "/",
-      en: "/",
-    },
   },
   openGraph: {
     title: siteInfo.title,
@@ -38,10 +64,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&h=630&q=80",
+        url: siteInfo.ogImage,
         width: 1200,
         height: 630,
-        alt: "石垣島の深夜居酒屋 わがままきまま",
+        alt: `石垣島の深夜居酒屋 ${siteInfo.name}`,
       },
     ],
   },
@@ -49,9 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteInfo.title,
     description: siteInfo.description,
-    images: [
-      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&h=630&q=80",
-    ],
+    images: [siteInfo.ogImage],
   },
 };
 
@@ -68,7 +92,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={notoSansJp.variable}>{children}</body>
+      <body className={notoSansJp.variable}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

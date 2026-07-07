@@ -3,8 +3,22 @@ export const siteInfo = {
   title: "石垣島 深夜居酒屋 わがままきまま｜深夜6時営業・石垣牛・海鮮",
   description:
     "石垣島で朝6時まで営業。石垣牛、海鮮、沖縄料理を楽しめる居酒屋「わがままきまま」。観光帰りや2軒目利用にもおすすめ。",
+  // 本番ドメイン確定時にここを差し替えると metadata / JSON-LD / sitemap / robots に反映されます。
+  siteUrl: "https://wagamama-kimama.example.com",
+  // OGP・構造化データ用画像（1200x630想定）。本番用画像に差し替え可能。
+  ogImage:
+    "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&h=630&q=80",
   address: "沖縄県石垣市 字石垣42 守下ビル2階",
+  addressParts: {
+    streetAddress: "字石垣42 守下ビル2階",
+    addressLocality: "石垣市",
+    addressRegion: "沖縄県",
+    addressCountry: "JP",
+  },
   hours: "18:00〜翌6:00",
+  openingHours: { opens: "18:00", closes: "06:00" },
+  priceRange: "¥¥",
+  servesCuisine: ["沖縄料理", "石垣牛", "海鮮", "居酒屋"],
   phone: "09000000000",
   reservationUrl: "#reservation",
   mapUrl:
